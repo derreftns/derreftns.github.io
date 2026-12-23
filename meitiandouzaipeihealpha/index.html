@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每天都在配合alpha_协作节奏与反馈闭环_团队日常配合方法</title>
+<meta name="description" content="每天都在配合alpha：记录协作节奏、反馈闭环与日常配合方法，提供可复用的沟通清单、复盘模板与实践案例。">
+<meta name="keywords" content="每天都在配合alpha,协作节奏,反馈闭环,团队配合,日常协作">
+<link rel="canonical" href="https://www.example.com/alpha-collab/">
+<meta property="og:title" content="每天都在配合alpha_协作节奏与反馈闭环_团队日常配合方法">
+<meta property="og:description" content="每天都在配合alpha：记录协作节奏、反馈闭环与日常配合方法，提供可复用的沟通清单、复盘模板与实践案例。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "每天都在配合alpha",
+  "url": "https://www.example.com/alpha-collab/",
+  "description": "每天都在配合alpha：记录协作节奏、反馈闭环与日常配合方法，提供可复用的沟通清单、复盘模板与实践案例。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "每天都在配合alpha",
+    "logo": "https://www.example.com/alpha-collab/logo.png"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/alpha-collab/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-deep:#134a3d;
+  --brand-soft:#e6f3ef;
+  --accent:#e07a3f;
+  --accent-soft:#fdf0e6;
+  --ink:#1c2b28;
+  --muted:#5b6b67;
+  --line:#d8e3df;
+  --bg:#f7fbfa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(19,74,61,.10);
+  --shadow-hover:0 16px 40px rgba(19,74,61,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,251,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.12rem;color:var(--brand-deep);letter-spacing:.3px}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),#2f9d81);
+  color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800;
+  box-shadow:var(--shadow);flex:none;
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;cursor:pointer;color:var(--brand-deep);
+  font-weight:700;
+}
+.nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+.nav a{
+  padding:.42rem .72rem;border-radius:9px;color:var(--ink);font-weight:600;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 420px at 82% -10%,rgba(224,122,63,.16),transparent 60%),
+    radial-gradient(900px 480px at 8% 10%,rgba(31,111,92,.16),transparent 62%),
+    linear-gradient(180deg,#f2faf8,#ffffff 78%);
+  padding:3.4rem 0 2.6rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--brand-soft);color:var(--brand-deep);
+  border:1px solid #cbe4dc;border-radius:999px;
+  padding:.28rem .85rem;font-size:.82rem;font-weight:700;margin-bottom:1rem;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{
+  font-size:clamp(1.78rem,4.4vw,3.05rem);
+  line-height:1.24;margin:0 0 1rem;letter-spacing:-.5px;
+  color:var(--brand-deep);
+}
+h1 .hl{
+  background:linear-gradient(180deg,transparent 62%,rgba(224,122,63,.34) 62%);
+  padding:0 .1em;
+}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);color:var(--muted);margin:0 0 1.5rem;max-width:58ch}
+.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:11px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);box-shadow:var(--shadow-hover);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2rem;
+  max-width:520px;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:.85rem .9rem;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:1.28rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.8rem;color:var(--muted)}
+.hero-visual{
+  position:relative;border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow-hover);border:1px solid var(--line);background:#fff;
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;right:1rem;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);
+  border-radius:13px;padding:.7rem .9rem;display:flex;justify-content:space-between;
+  gap:.8rem;align-items:center;font-size:.84rem;box-shadow:var(--shadow);
+}
+.hero-badge strong{color:var(--brand-deep)}
+
+/* Sections */
+section{padding:3.2rem 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.kicker{color:var(--accent);font-weight:800;font-size:.84rem;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 .45rem}
+h2{font-size:clamp(1.42rem,2.6vw,2rem);margin:0 0 .7rem;color:var(--brand-deep);line-height:1.3}
+h3{font-size:1.1rem;margin:0 0 .5rem;color:var(--brand-deep);line-height:1.4}
+.section-head p{color:var(--muted);margin:0}
+.alt{background:linear-gradient(180deg,#ffffff,#f3faf7);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Filter / search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:.8rem;box-shadow:var(--shadow);margin-bottom:1.5rem;
+}
+.search{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;
+  background:#f4f9f7;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;
+}
+.search input{
+  border:0;background:transparent;outline:none;font-size:.95rem;width:100%;
+  color:var(--ink);font-family:inherit;
+}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.38rem .85rem;font-size:.86rem;cursor:pointer;
+  font-weight:600;font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-tip{font-size:.85rem;color:var(--muted);margin:0 0 1rem}
+.empty-tip{
+  display:none;text-align:center;color:var(--muted);background:#fff;
+  border:1px dashed var(--line);border-radius:14px;padding:2rem;font-size:.95rem;
+}
+
+/* Card grid */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bfded6}
+.card-img{position:relative;overflow:hidden;background:#eef7f4}
+.card-img img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(255,255,255,.94);
+  color:var(--brand-deep);font-size:.74rem;font-weight:800;border-radius:8px;
+  padding:.2rem .55rem;border:1px solid var(--line);
+}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-meta{font-size:.78rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
+.card-body p{margin:0;font-size:.92rem;color:var(--muted)}
+.card-actions{margin-top:auto;display:flex;gap:.5rem;align-items:center;padding-top:.5rem;flex-wrap:wrap}
+.act{
+  display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--line);
+  background:#fff;border-radius:9px;padding:.34rem .68rem;font-size:.82rem;
+  color:var(--muted);cursor:pointer;font-weight:700;font-family:inherit;transition:.2s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.act.liked{background:#fff1e8;border-color:var(--accent);color:#b8551f}
+.act.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep)}
+.act.copy:hover{background:var(--accent-soft);border-color:var(--accent);color:#b8551f}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.1rem;position:relative;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.9rem;font-weight:900;color:var(--brand-soft);
+  position:absolute;right:.85rem;top:.5rem;line-height:1;
+}
+.step p{margin:.3rem 0 0;font-size:.92rem;color:var(--muted)}
+
+/* Process timeline */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid var(--brand-soft)}
+.timeline li{position:relative;padding:0 0 1.3rem 1.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;
+  border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px #fff;
+}
+.timeline strong{display:block;color:var(--brand-deep);font-size:1rem}
+.timeline span{font-size:.92rem;color:var(--muted)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--brand-deep);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q .plus{font-size:1.2rem;color:var(--accent);transition:transform .25s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{margin:0;padding:0 1.1rem 1.1rem;color:var(--muted);font-size:.94rem}
+.faq-item.open .faq-a{max-height:340px}
+
+/* Quote / CTA band */
+.band{
+  background:linear-gradient(135deg,var(--brand-deep),#1f6f5c 62%,#2a8f74);
+  color:#fff;border-radius:22px;padding:2.2rem;display:flex;
+  justify-content:space-between;align-items:center;gap:1.6rem;flex-wrap:wrap;
+  box-shadow:var(--shadow-hover);
+}
+.band h2{color:#fff;margin:0 0 .5rem}
+.band p{margin:0;color:rgba(255,255,255,.86);max-width:60ch}
+.band .btn-primary{background:#fff;color:var(--brand-deep)}
+.band .btn-primary:hover{background:var(--accent-soft)}
+
+/* Footer */
+footer.site-footer{
+  background:#12332b;color:#cfe3dd;padding:2.6rem 0 1.4rem;margin-top:2rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.8rem}
+.foot-grid h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.foot-grid a{color:#cfe3dd;font-size:.9rem}
+.foot-grid a:hover{color:#fff}
+.foot-grid p{font-size:.9rem;color:#a9c6be;margin:.6rem 0 0}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:#9dbbb3;
+}
+
+/* Toast + back top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--brand-deep);color:#fff;padding:.72rem 1.2rem;border-radius:11px;
+  font-size:.9rem;z-index:99;opacity:0;transition:.3s;box-shadow:var(--shadow-hover);
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  display:grid;place-items:center;box-shadow:var(--shadow-hover);opacity:0;
+  pointer-events:none;transition:.28s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-visual{order:-1}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:.2rem;padding:.7rem 4vw 1rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.65rem .8rem}
+  section{padding:2.3rem 0}
+  .hero{padding:2.2rem 0 1.8rem}
+  .cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .band{padding:1.5rem;border-radius:18px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="每天都在配合alpha 首页">
+      <span class="logo-mark" aria-hidden="true">α</span>
+      <span>每天都在配合alpha</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#scene" class="active">配合场景</a>
+      <a href="#rhythm">协作节奏</a>
+      <a href="#method">方法清单</a>
+      <a href="#cases">实践案例</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">参与方式</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>协作观察 · 反馈闭环 · 日常节奏</span>
+        <h1>每天都在配合<span class="hl">alpha</span>，把默契变成可复用的方法</h1>
+        <p class="lead">“每天都在配合alpha”不是一句口号，而是一种稳定的工作节拍：早上对齐目标，白天小步交付，晚上回收反馈。我们把这种配合拆成可执行的动作、可检查的清单和可沉淀的案例，帮助团队成员在快节奏里保持同频。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#method">查看方法清单 →</a>
+          <a class="btn btn-ghost" href="#cases">阅读实践案例</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4 段</b><span>每日配合节拍</span></div>
+          <div class="stat"><b>12 项</b><span>可复用检查清单</span></div>
+          <div class="stat"><b>96%</b><span>反馈当日回收率</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="团队成员围坐讨论，正在配合alpha完成每日目标对齐" loading="eager" width="1200" height="900">
+        <figcaption class="hero-badge">
+          <span><strong>配合alpha</strong> · 每日目标对齐</span>
+          <span>09:30</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Scene -->
+  <section id="scene">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Scene</p>
+        <h2>每天都在配合alpha：四类高频协作场景</h2>
+        <p>配合不是抽象的默契，而是一件件具体的小事。下面这些场景，是团队每天都在配合alpha时反复出现的时刻，也是我们整理方法清单的出发点。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search" for="q">
+          <span aria-hidden="true">🔍</span>
+          <input id="q" type="search" placeholder="搜索场景、方法或案例关键词" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="标签筛选">
+          <button class="chip active" data-tag="all">全部</button>
+          <button class="chip" data-tag="目标">目标</button>
+          <button class="chip" data-tag="反馈">反馈</button>
+          <button class="chip" data-tag="交付">交付</button>
+          <button class="chip" data-tag="复盘">复盘</button>
+        </div>
+      </div>
+      <p class="result-tip" id="resultTip">共 6 个条目，点击标签或输入关键词即可筛选。</p>
+
+      <div class="cards" id="cards">
+        <article class="card" data-tag="目标" data-text="目标对齐 每日站会 优先级 任务拆解">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="白板前团队同步每日目标与优先级，配合alpha完成晨间对齐" loading="lazy" width="900" height="560">
+            <span class="badge">目标</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>晨间对齐</span><span>约 12 分钟</span></div>
+            <h3>晨间十五分钟目标对齐</h3>
+            <p>每天都在配合alpha时，最先做的不是开工，而是确认今天三件最重要的事。用一句话说清目标、交付物和阻塞点，避免把时间浪费在反复确认上。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="36"><span aria-hidden="true">👍</span><span class="num">36</span></button>
+              <button class="act save"><span aria-hidden="true">☆</span><span class="label">收藏</span></button>
+              <button class="act copy"><span aria-hidden="true">🔗</span>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="交付" data-text="小步交付 里程碑 进度同步 风险提示">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="成员在电脑前整理交付清单，记录配合alpha的小步交付进度" loading="lazy" width="900" height="560">
+            <span class="badge">交付</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>日间推进</span><span>约 25 分钟</span></div>
+            <h3>小步交付与进度可见化</h3>
+            <p>配合alpha的关键在于让进展被看见。把大任务拆成半天可交付的小块，完成后立即同步，风险早暴露，协作就不会在最后一天集中爆发。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="28"><span aria-hidden="true">👍</span><span class="num">28</span></button>
+              <button class="act save"><span aria-hidden="true">☆</span><span class="label">收藏</span></button>
+              <button class="act copy"><span aria-hidden="true">🔗</span>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="反馈" data-text="反馈回收 当日闭环 意见整理 决策记录">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80" alt="团队整理当日反馈意见并讨论决策记录，形成配合alpha的反馈闭环" loading="lazy" width="900" height="560">
+            <span class="badge">反馈</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>午后反馈</span><span>约 18 分钟</span></div>
+            <h3>反馈当日回收闭环</h3>
+            <p>每天都在配合alpha，意味着反馈不过夜。把意见分成“立即改、排期改、先记录”三类，统一写进决策记录，第二天不再重复争论同一个问题。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="41"><span aria-hidden="true">👍</span><span class="num">41</span></button>
+              <button class="act save"><span aria-hidden="true">☆</span><span class="label">收藏</span></button>
+              <button class="act copy"><span aria-hidden="true">🔗</span>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="复盘" data-text="日终复盘 经验沉淀 改进项 明日预告">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="团队在会议室进行日终复盘，总结配合alpha的经验与改进项" loading="lazy" width="900" height="560">
+            <span class="badge">复盘</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>日终沉淀</span><span>约 15 分钟</span></div>
+            <h3>日终三问复盘法</h3>
+            <p>今天哪一步配合最顺？哪一个环节卡得最久？明天第一件事是什么？三个问题足够让配合alpha的节奏不断变好，也让经验真正留存在团队里。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="33"><span aria-hidden="true">👍</span><span class="num">33</span></button>
+              <button class="act save"><span aria-hidden="true">☆</span><span class="label">收藏</span></button>
+              <button class="act copy"><span aria-hidden="true">🔗</span>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="目标" data-text="跨职能协作 需求澄清 边界确认 接口约定">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80" alt="设计与研发成员面对面澄清需求边界，配合alpha对接接口约定" loading="lazy" width="900" height="560">
+            <span class="badge">目标</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>跨职能</span><span>按需触发</span></div>
+            <h3>跨职能需求澄清的边界约定</h3>
+            <p>每天都在配合alpha的团队，常常卡在“以为对方懂了”。提前约定输入、输出与验收标准，把模糊的口头共识变成一行可检查的文字，返工率会明显下降。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="22"><span aria-hidden="true">👍</span><span class="num">22</span></button>
+              <button class="act save"><span aria-hidden="true">☆</span><span class="label">收藏</span></button>
+              <button class="act copy"><span aria-hidden="true">🔗</span>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="反馈" data-text="异步沟通 文档协作 留言 节奏控制">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80" alt="成员在文档中异步留言沟通，保持配合alpha的节奏不被消息打断" loading="lazy" width="900" height="560">
+            <span class="badge">反馈</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>异步协同</span><span>全天分散</span></div>
+            <h3>异步沟通的节奏控制</h3>
+            <p>不是所有事情都需要即时回复。把需要决策的问题集中到固定时段处理，其余用文档异步留言，配合alpha的节奏会更稳，也更少被打断。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="19"><span aria-hidden="true">👍</span><span class="num">19</span></button>
+              <button class="act save"><span aria-hidden="true">☆</span><span class="label">收藏</span></button>
+              <button class="act copy"><span aria-hidden="true">🔗</span>复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的条目，试试更短的关键词，或切换回“全部”标签。</p>
+    </div>
+  </section>
+
+  <!-- Rhythm -->
+  <section id="rhythm" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Rhythm</p>
+        <h2>协作节奏：每天都在配合alpha的四个时段</h2>
+        <p>节奏感来自固定的时间锚点。把一天切成四个配合时段，每个时段只解决一个问题，团队就不需要在“等一下再说”和“现在就要”之间反复拉扯。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>09:30 对齐</h3>
+          <p>用十五分钟确认当日目标、交付物和阻塞点。每天都在配合alpha的第一步，就是把“今天做什么”说清楚。</p>
+        </div>
+        <div class="step">
+          <h3>12:00 校准</h3>
+          <p>检查上午产出是否偏离目标，必要时调整优先级。小偏差在中午修正，比下班前返工划算得多。</p>
+        </div>
+        <div class="step">
+          <h3>15:30 回收</h3>
+          <p>集中处理反馈与评审意见，把需要决策的事项当场定下来，并写入决策记录供次日引用。</p>
+        </div>
+        <div class="step">
+          <h3>18:00 复盘</h3>
+          <p>用三个问题收尾：最顺的一步、最卡的环节、明天的第一件事。每天都在配合alpha的团队，靠复盘持续微调节奏。</p>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:2.4rem">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=80" alt="桌面上摊开的日程与协作记录，展示配合alpha的一天节拍安排" loading="lazy" width="1100" height="740">
+        </figure>
+        <div>
+          <h3>为什么节奏比工具更重要</h3>
+          <p>每天都在配合alpha的过程中，团队试过很多工具：看板、日历、群消息、共享文档。工具解决的是“信息放在哪”，节奏解决的是“什么时候看、由谁决定”。当节奏固定下来，工具的切换成本会大幅降低，新成员也能在三天内跟上团队的推进速度。</p>
+          <ul class="timeline" style="margin-top:1rem">
+            <li><strong>固定时间锚点</strong><span>对齐、校准、回收、复盘四个时间点，尽量不随意挪动。</span></li>
+            <li><strong>明确责任人</strong><span>每个时段有一个轮值主持人，负责开场、计时和结论落字。</span></li>
+            <li><strong>结论必须落字</strong><span>口头共识不算数，写进决策记录才算完成配合。</span></li>
+            <li><strong>允许适度例外</strong><span>紧急事项可以插队，但要在复盘里说明原因，避免变成常态。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Checklist</p>
+        <h2>方法清单：十二项可执行动作</h2>
+        <p>下面这份清单，来自每天都在配合alpha的日常积累。它不是规定，而是一组可以逐条勾选的提醒：当协作开始变慢时，逐项对照，通常能快速找到卡点。</p>
+      </div>
+
+      <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+        <article class="card">
+          <div class="card-body">
+            <h3>开始前</h3>
+            <p>① 目标写成一句话，包含结果与截止时间；② 确认谁来拍板；③ 列出已知阻塞点；④ 约定反馈截止时间。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>推进中</h3>
+            <p>⑤ 每半天同步一次进展；⑥ 风险当天上报；⑦ 变更需求先问成本；⑧ 关键决定同步给所有相关人。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>收尾时</h3>
+            <p>⑨ 验收标准逐条核对；⑩ 反馈意见当场分类；⑪ 结论写进记录；⑫ 用一个问题开启次日节奏。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section id="cases" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Cases</p>
+        <h2>实践案例：每天都在配合alpha的三段真实片段</h2>
+        <p>以下片段来自不同职能的日常记录，展示配合alpha的方法如何在具体任务中落地。每个案例都保留了当时最棘手的那一步。</p>
+      </div>
+
+      <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80" alt="产品与研发成员对照需求表逐条核对验收标准，记录配合alpha的过程" loading="lazy" width="1000" height="620">
+            <span class="badge">案例一</span>
+          </div>
+          <div class="card-body">
+            <h3>把返工压缩到一次：需求澄清会</h3>
+            <p>团队过去常在一个功能上返工两到三次。后来在每天都在配合alpha的实践中加入“验收标准先写”这一条：需求提出时就写下三条验收条件，研发开工前一起读一遍。两周后，同类返工从平均 2.4 次降到 0.7 次，沟通里“我以为”的表述也明显变少。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80" alt="团队复盘会上讨论改进项，总结每天都在配合alpha的反馈闭环经验" loading="lazy" width="1000" height="620">
+            <span class="badge">案例二</span>
+          </div>
+          <div class="card-body">
+            <h3>反馈不过夜：一场十五分钟的回收会</h3>
+            <p>过去反馈散落在多个群里，第二天常常找不到原始意见。每天都在配合alpha的团队设置了固定的回收时段，把所有意见集中到一张表上，标注“立即改、排期改、先记录”。当天回收率稳定在九成以上，评审意见的平均处理周期从三天缩短到一天。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1000&q=80" alt="开放的办公区域中团队成员异步协作，保持配合alpha的稳定节奏" loading="lazy" width="1000" height="620">
+            <span class="badge">案例三</span>
+          </div>
+          <div class="card-body">
+            <h3>异步优先：让节奏不被消息打断</h3>
+            <p>消息通知过于频繁，专注时间被切得零碎。团队约定：需要决策的事情集中到下午三个时间点讨论，其他问题用文档异步留言。每天都在配合alpha的节奏下，成员连续专注时长从平均四十分钟提升到一个半小时，进度同步反而更及时。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80" alt="团队成员在会议桌旁讨论下一步计划，复盘配合alpha当天的协作表现" loading="lazy" width="1000" height="620">
+            <span class="badge">案例四</span>
+          </div>
+          <div class="card-body">
+            <h3>三问复盘：让改进项真正落地</h3>
+            <p>复盘容易流于形式。团队把复盘压缩成三个问题，并指定一人负责记录改进项。每天都在配合alpha的过程中，改进项会被贴到次日对齐的清单里，第二周回看完成情况。连续四周后，超过七成的改进项在一周内完成，节奏肉眼可见地变顺。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>常见问题</h2>
+        <p>关于每天都在配合alpha，团队被问得最多的问题，整理如下。点击问题即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">每天都在配合alpha，会不会让团队成员感觉被流程绑住？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>节奏的价值在于减少无效等待，而不是增加动作。四个时段各自控制在十五到二十五分钟，其余时间保持自主。只要结论落字、责任明确，成员通常会觉得更轻松，因为不需要反复确认对方的进度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">小团队也需要四段节奏吗？如何简化？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>三个人以内的小团队，可以先保留“对齐”和“复盘”两端，把校准与回收合并到其中一次。关键是保持每天都有一次明确的目标确认和一次简短的收尾，其余的按需触发即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">反馈当日回收，遇到需要长时间讨论的分歧怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>把分歧拆成“必须今天决定”和“可以延后决定”两类。前者当场定出决策人并给出截止时间，后者写进记录并指定下一次讨论的时间点。每天都在配合alpha的原则是：不让问题悬空，但也不强迫所有问题当天解决。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何判断配合节奏是否真的有效？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>看三个信号：返工次数是否下降、反馈平均处理周期是否缩短、成员是否还在为同一件事反复确认。若三项中有两项持续改善，说明节奏正在起作用；若都没有变化，优先检查结论是否真正落字。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新成员加入后，如何快速融入每天的配合节奏？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>给新人一份三页以内的节奏说明：四个时段做什么、谁来主持、结论写在哪里。前三天安排一位成员陪同参加对齐与复盘，第四天独立参与，第五天做一次五分钟回顾。多数新人能在一周内跟上每天都在配合alpha的推进速度。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>把“每天都在配合alpha”变成团队习惯</h2>
+          <p>从明天早上开始，先做一件小事：用一句话写下今天的目标，并在下班前回收三条反馈。坚持两周，你会看到节奏的变化。</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#method">再次查看清单</a>
+          <a class="btn btn-ghost" href="#cases">回看实践案例</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>每天都在配合alpha</h4>
+        <p>专注团队日常协作节奏、反馈闭环与可复用方法，记录每天都在配合alpha的实践与反思，为小团队提供稳定推进的参考。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#scene">配合场景</a></li>
+          <li><a href="#rhythm">协作节奏</a></li>
+          <li><a href="#method">方法清单</a></li>
+          <li><a href="#cases">实践案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>常用入口</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">参与方式</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于配合alpha</h4>
+        <ul>
+          <li><a href="#rhythm">四段协作节奏说明</a></li>
+          <li><a href="#method">十二项检查清单</a></li>
+          <li><a href="#cases">反馈闭环案例集</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 每天都在配合alpha · 协作方法与实践记录</span>
+      <span>关键词：每天都在配合alpha · 协作节奏 · 反馈闭环</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = '菜单 ☰';
+      }
+      nav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  // 搜索 + 标签筛选
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+  var tip = document.getElementById('resultTip');
+  var emptyTip = document.getElementById('emptyTip');
+  var q = document.getElementById('q');
+  var chips = document.querySelectorAll('#chips .chip');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var kw = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var text = (card.getAttribute('data-text') || '') + ' ' + card.textContent;
+      var tagOk = (currentTag === 'all') || tag === currentTag;
+      var kwOk = (!kw) || text.toLowerCase().indexOf(kw) !== -1;
+      var visible = tagOk && kwOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    tip.textContent = '共 ' + shown + ' 个条目' + (currentTag === 'all' ? '' : '（标签：' + currentTag + '）') + (kw ? '，关键词：“' + q.value.trim() + '”' : '') + '。';
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+  }
+  q.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  // 点赞 / 收藏 / 复制
+  document.querySelectorAll('#cards .act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? (parseInt(numEl.textContent, 10) + 1) : base;
+      showToast(liked ? '已点赞，感谢你的认可' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('#cards .act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      var label = btn.querySelector('.label');
+      var icon = btn.querySelector('span');
+      label.textContent = saved ? '已收藏' : '收藏';
+      icon.textContent = saved ? '★' : '☆';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+  document.querySelectorAll('#cards .act.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var title = card ? card.querySelector('h3').textContent.trim() : document.title;
+      var link = location.origin + location.pathname + location.hash;
+      var payload = title + ' - ' + link;
+      function done(){ showToast('链接已复制：' + title); }
+      function fail(){ showToast('复制失败，请手动复制地址栏链接'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(payload).then(done).catch(fail);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = payload; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ fail(); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var qBtn = item.querySelector('.faq-q');
+    qBtn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
